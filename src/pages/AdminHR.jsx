@@ -617,7 +617,7 @@ export default function AdminHR() {
                 <StatCard icon="🔴" label="Alertas" value={alertas.length.toString()} desc="Requieren atención" />
               </div>
             </section>
-          </>
+          </section>
         )}
       </div>
     </div>

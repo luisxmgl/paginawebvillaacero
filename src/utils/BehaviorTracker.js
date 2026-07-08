@@ -1,5 +1,5 @@
 import { ref, push, set } from "firebase/database"
-import { db } from "./firebase.js"
+import { db } from "../firebase.js"
 
 // Sistema de tracking de comportamiento del usuario
 export class BehaviorTracker {

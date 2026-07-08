@@ -182,56 +182,6 @@ export default function Cart() {
                   <span>{item.cantidad}</span>
                   <button className="btn-ghost" style={{ background: "none", border: "1px solid var(--line)", borderRadius: 4, width: 28, height: 28 }} onClick={() => updateQuantity(item.producto.idproducto, 1)}>
                     +
-
-  if (confirmedCode) {
-    return (
-      <ConfirmationModal
-        orderCode={confirmedCode}
-        onClose={() => {
-          setConfirmedCode(null)
-          navigate(-1)
-        }}
-      />
-    )
-  }
-
-  return (
-    <div className="screen">
-      <div className="topbar">
-        <button className="back" onClick={() => navigate(-1)} aria-label="Volver">
-          ←
-        </button>
-        <h1 style={{ flex: 1 }}>{t("cart.title")}</h1>
-      </div>
-
-      <div className="content">
-        {items.length === 0 ? (
-          <div className="empty-state">
-            <div className="glyph">VA</div>
-            {t("cart.empty")}
-            <div style={{ marginTop: 18 }}>
-              <button className="btn btn-outline" onClick={() => navigate(-1)}>
-                {t("cart.continueShopping")}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <>
-            {items.map((item) => (
-              <div key={item.producto.idproducto} className="stitch-card" style={{ marginBottom: 12, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <div>
-                  <div style={{ fontWeight: 600, fontSize: 14 }}>{item.producto.nombre}</div>
-                  <div style={{ color: "var(--thread)", fontFamily: "var(--font-display)", fontSize: 15 }}>
-                    {formatPrice(item.producto.precio)}
-                  </div>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <button className="btn-ghost" style={{ background: "none", border: "1px solid var(--line)", borderRadius: 4, width: 28, height: 28 }} onClick={() => updateQuantity(item.producto.idproducto, -1)}>
-                    −
-                  </button>
-                  <span>{item.cantidad}</span>
-                  <button className="btn-ghost" style={{ background: "none", border: "1px solid var(--line)", borderRadius: 4, width: 28, height: 28 }} onClick={() => updateQuantity(item.producto.idproducto, 1)}>
-                    +
                   </button>
                 </div>
               </div>
