@@ -94,6 +94,66 @@ export default function GlobalLayout() {
             </button>
           )}
 
+          {isAdmin && (
+            <button
+              className={`nav-item ${location.pathname === "/admin/dashboard" ? "active" : ""}`}
+              aria-label="Dashboard"
+              onClick={() => navigate("/admin/dashboard")}
+              style={{ fontSize: 18 }}
+            >
+              <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: 20, height: 20 }}>📊</span>
+              <span>Dashboard</span>
+            </button>
+          )}
+
+          {isAdmin && (
+            <button
+              className={`nav-item ${location.pathname === "/admin/estadisticas" ? "active" : ""}`}
+              aria-label="Estadísticas"
+              onClick={() => navigate("/admin/estadisticas")}
+              style={{ fontSize: 18 }}
+            >
+              <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: 20, height: 20 }}>📈</span>
+              <span>Estadísticas</span>
+            </button>
+          )}
+
+          {isAdmin && (
+            <button
+              className={`nav-item ${location.pathname === "/admin/inventario" ? "active" : ""}`}
+              aria-label="Inventario"
+              onClick={() => navigate("/admin/inventario")}
+              style={{ fontSize: 18 }}
+            >
+              <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: 20, height: 20 }}>📦</span>
+              <span>Inventario</span>
+            </button>
+          )}
+
+          {isAdmin && (
+            <button
+              className={`nav-item ${location.pathname === "/admin/rrhh" ? "active" : ""}`}
+              aria-label="RRHH"
+              onClick={() => navigate("/admin/rrhh")}
+              style={{ fontSize: 18 }}
+            >
+              <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: 20, height: 20 }}>👥</span>
+              <span>RRHH</span>
+            </button>
+          )}
+
+          {isAdmin && (
+            <button
+              className={`nav-item ${location.pathname === "/admin/comportamiento" ? "active" : ""}`}
+              aria-label="Comportamiento"
+              onClick={() => navigate("/admin/comportamiento")}
+              style={{ fontSize: 18 }}
+            >
+              <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: 20, height: 20 }}>📊</span>
+              <span>Comportamiento</span>
+            </button>
+          )}
+
           <NotificationsBell items={notifItems} markSeen={markSeen} markAllSeen={markAllSeen} />
 
           <button

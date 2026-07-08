@@ -140,6 +140,9 @@ export default function Caja() {
           ←
         </button>
         <h1 style={{ flex: 1, fontSize: 18 }}>{t("caja.title")}</h1>
+        <button className="btn btn-ghost" onClick={() => navigate("/admin/dashboard")}>
+          📊 Dashboard
+        </button>
       </div>
 
       <div className="content">

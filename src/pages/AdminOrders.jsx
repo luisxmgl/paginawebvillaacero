@@ -45,6 +45,9 @@ export default function AdminOrders() {
         </button>
         <h1 style={{ flex: 1 }}>{t("adminOrders.title")}</h1>
         <div className="topbar-actions">
+          <button className="btn btn-ghost" onClick={() => navigate("/admin/dashboard")}>
+            📊 Dashboard
+          </button>
           <button className="btn btn-ghost" onClick={() => navigate("/admin/caja")}>
             {t("adminOrders.openCaja")}
           </button>

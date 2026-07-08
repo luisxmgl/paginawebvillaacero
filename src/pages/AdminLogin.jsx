@@ -19,7 +19,7 @@ export default function AdminLogin() {
 
   function entrar() {
     localStorage.setItem("va_isAdmin", "1")
-    navigate("/colegios")
+    navigate("/admin/dashboard")
   }
 
   function handleLogin() {

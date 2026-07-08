@@ -161,6 +161,9 @@ export default function AdminChatList() {
           ←
         </button>
         <h1 style={{ flex: 1 }}>{t("adminChatList.title")}</h1>
+        <button className="btn btn-ghost" onClick={() => navigate("/admin/dashboard")} style={{ marginLeft: 8 }}>
+          📊 Dashboard
+        </button>
         <button
           className="btn btn-ghost"
           onClick={() => {

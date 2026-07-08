@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import { ref, set } from "firebase/database"
 import { db } from "../firebase.js"
@@ -17,6 +17,39 @@ export default function Cart() {
   const [pendingMethod, setPendingMethod] = useState(null) // "whatsapp" | "webpay"
   const [confirmedCode, setConfirmedCode] = useState(null)
   const [webpayError, setWebpayError] = useState("")
+
+  // Rastrear carros abandonados
+  useEffect(() => {
+    return () => {
+      // Cuando el usuario sale del carrito sin completar compra
+      if (items.length > 0 && confirmedCode === null) {
+        guardarCarroAbandonado()
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  async function guardarCarroAbandonado() {
+    if (!db || items.length === 0) return
+    
+    try {
+      const carritoAbandonado = {
+        items: items.map((i) => ({
+          nombre: i.producto.nombre,
+          precio: i.producto.precio,
+          cantidad: i.cantidad,
+        })),
+        total,
+        abandonedAt: Date.now(),
+        email: localStorage.getItem("va_email") || "anonymous",
+      }
+      
+      const abandonedCartsRef = ref(db, `abandoned_carts/${Date.now()}_${Math.random().toString(36).substr(2, 9)}`)
+      await set(abandonedCartsRef, carritoAbandonado)
+    } catch (e) {
+      console.error("Error al guardar carrito abandonado", e)
+    }
+  }
 
   function iniciarCheckout(method) {
     setPendingMethod(method)
@@ -45,6 +78,7 @@ export default function Cart() {
       estado: 1,
       fecha: Date.now(),
       procesado: false,
+      email: localStorage.getItem("va_email") || "anonymous",
       ...(pendingMethod === "webpay" ? { metodoPago: "webpay", pagado: false } : {}),
     }
 
@@ -98,6 +132,56 @@ export default function Cart() {
     clear()
     setConfirmedCode(orderCode)
   }
+
+  if (confirmedCode) {
+    return (
+      <ConfirmationModal
+        orderCode={confirmedCode}
+        onClose={() => {
+          setConfirmedCode(null)
+          navigate(-1)
+        }}
+      />
+    )
+  }
+
+  return (
+    <div className="screen">
+      <div className="topbar">
+        <button className="back" onClick={() => navigate(-1)} aria-label="Volver">
+          ←
+        </button>
+        <h1 style={{ flex: 1 }}>{t("cart.title")}</h1>
+      </div>
+
+      <div className="content">
+        {items.length === 0 ? (
+          <div className="empty-state">
+            <div className="glyph">VA</div>
+            {t("cart.empty")}
+            <div style={{ marginTop: 18 }}>
+              <button className="btn btn-outline" onClick={() => navigate(-1)}>
+                {t("cart.continueShopping")}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            {items.map((item) => (
+              <div key={item.producto.idproducto} className="stitch-card" style={{ marginBottom: 12, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: 14 }}>{item.producto.nombre}</div>
+                  <div style={{ color: "var(--thread)", fontFamily: "var(--font-display)", fontSize: 15 }}>
+                    {formatPrice(item.producto.precio)}
+                  </div>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <button className="btn-ghost" style={{ background: "none", border: "1px solid var(--line)", borderRadius: 4, width: 28, height: 28 }} onClick={() => updateQuantity(item.producto.idproducto, -1)}>
+                    −
+                  </button>
+                  <span>{item.cantidad}</span>
+                  <button className="btn-ghost" style={{ background: "none", border: "1px solid var(--line)", borderRadius: 4, width: 28, height: 28 }} onClick={() => updateQuantity(item.producto.idproducto, 1)}>
+                    +
 
   if (confirmedCode) {
     return (

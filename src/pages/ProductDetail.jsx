@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom"
 import { buildProducto, formatPrice, openWhatsApp } from "../utils.js"
 import { useCart } from "../context/CartContext.jsx"
 import { useLanguage } from "../context/LanguageContext.jsx"
+import BehaviorTracker from "../utils/BehaviorTracker.js"
 
 export default function ProductDetail() {
   const { colegioId, idproducto } = useParams()
@@ -20,7 +21,12 @@ export default function ProductDetail() {
         const colegio = data.find((c) => c.id === colegioId)
         if (!colegio) return
         const found = colegio.productos.find((p) => p.idproducto === idproducto)
-        if (found) setProducto(buildProducto(found, colegio.nombre))
+        if (found) {
+          const prod = buildProducto(found, colegio.nombre)
+          setProducto(prod)
+          // Rastrear vista de producto
+          BehaviorTracker.registrarVistaProducto(prod.nombre, prod.precio)
+        }
         setRelacionados(
           colegio.productos
             .filter((p) => p.idproducto !== idproducto)
@@ -39,6 +45,8 @@ export default function ProductDetail() {
   }
 
   function handleAgregar() {
+    // Rastrear agregación al carrito
+    BehaviorTracker.registrarAgregarCarrito(producto.nombre, 1)
     addItem(producto)
     navigate(-1)
   }
