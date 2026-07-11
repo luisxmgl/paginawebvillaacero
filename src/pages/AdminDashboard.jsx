@@ -75,6 +75,11 @@ export default function AdminDashboard() {
     const paginas = {}
 
     pedidos.forEach((pedido) => {
+      // Un pedido de Webpay se crea con pagado:false antes de que el cliente pague;
+      // si cancela o el banco lo rechaza, nunca debe contarse como venta.
+      const ventaConfirmada = pedido.metodoPago !== "webpay" || pedido.pagado === true
+      if (!ventaConfirmada) return
+
       const total = (pedido.total || 0) + (pedido.extraCharge || 0)
       const fecha = pedido.fecha || 0
 
