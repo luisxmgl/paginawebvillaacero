@@ -11,7 +11,7 @@ export class BehaviorTracker {
   }
 
   // Rastrear visualización de producto
-  static async registrarVistaProducto(nombreProducto, precioProducto = null) {
+  static async registrarVistaProducto(nombreProducto, precioProducto = null, datos = {}) {
     if (!db) return
     try {
       const eventRef = push(ref(db, "behavior_events"))
@@ -19,6 +19,7 @@ export class BehaviorTracker {
         tipo: "product_view",
         producto: nombreProducto,
         precio: precioProducto,
+        ...datos,
         sessionId: this.sessionId,
         timestamp: Date.now(),
         fecha: new Date().toISOString().split("T")[0],
@@ -29,7 +30,7 @@ export class BehaviorTracker {
   }
 
   // Rastrear agregación al carrito
-  static async registrarAgregarCarrito(nombreProducto, cantidad = 1) {
+  static async registrarAgregarCarrito(nombreProducto, cantidad = 1, datos = {}) {
     if (!db) return
     try {
       const eventRef = push(ref(db, "behavior_events"))
@@ -37,6 +38,7 @@ export class BehaviorTracker {
         tipo: "cart_add",
         producto: nombreProducto,
         cantidad,
+        ...datos,
         sessionId: this.sessionId,
         timestamp: Date.now(),
         fecha: new Date().toISOString().split("T")[0],
@@ -47,7 +49,7 @@ export class BehaviorTracker {
   }
 
   // Rastrear compra
-  static async registrarCompra(nombreProducto, precioProducto = null) {
+  static async registrarCompra(nombreProducto, precioProducto = null, datos = {}) {
     if (!db) return
     try {
       const eventRef = push(ref(db, "behavior_events"))
@@ -55,6 +57,7 @@ export class BehaviorTracker {
         tipo: "product_purchased",
         producto: nombreProducto,
         precio: precioProducto,
+        ...datos,
         sessionId: this.sessionId,
         timestamp: Date.now(),
         fecha: new Date().toISOString().split("T")[0],
@@ -96,6 +99,39 @@ export class BehaviorTracker {
       })
     } catch (e) {
       console.error("Error rastreando flujo", e)
+    }
+  }
+
+  static async registrarVistaPagina(pagina, datos = {}) {
+    if (!db) return
+    try {
+      const eventRef = push(ref(db, "behavior_events"))
+      await set(eventRef, {
+        tipo: "page_view",
+        pagina,
+        ...datos,
+        sessionId: this.sessionId,
+        timestamp: Date.now(),
+        fecha: new Date().toISOString().split("T")[0],
+      })
+    } catch (e) {
+      console.error("Error rastreando vista de página", e)
+    }
+  }
+
+  static async registrarCarritoAbandonado(datos = {}) {
+    if (!db) return
+    try {
+      const eventRef = push(ref(db, "behavior_events"))
+      await set(eventRef, {
+        tipo: "cart_abandoned",
+        ...datos,
+        sessionId: this.sessionId,
+        timestamp: Date.now(),
+        fecha: new Date().toISOString().split("T")[0],
+      })
+    } catch (e) {
+      console.error("Error rastreando abandono", e)
     }
   }
 

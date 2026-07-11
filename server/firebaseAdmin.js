@@ -44,3 +44,43 @@ export async function updatePedido(orderCode, patch) {
     return false;
   }
 }
+
+export async function createEmpleado(empleado) {
+  const database = init();
+  if (!database) return { ok: false, error: "Firebase Admin no está configurado" };
+
+  try {
+    const nuevoEmpleado = database.ref("rrhh/empleados").push();
+    await nuevoEmpleado.set(empleado);
+    return { ok: true, id: nuevoEmpleado.key };
+  } catch (e) {
+    console.warn("Error creando empleado en Firebase:", e.message);
+    return { ok: false, error: "No fue posible guardar el empleado" };
+  }
+}
+
+export async function updateEmpleado(id, empleado) {
+  const database = init();
+  if (!database) return { ok: false, error: "Firebase Admin no está configurado" };
+
+  try {
+    await database.ref(`rrhh/empleados/${id}`).update(empleado);
+    return { ok: true };
+  } catch (e) {
+    console.warn("Error actualizando empleado en Firebase:", e.message);
+    return { ok: false, error: "No fue posible actualizar el empleado" };
+  }
+}
+
+export async function eliminarEmpleado(id) {
+  const database = init();
+  if (!database) return { ok: false, error: "Firebase Admin no está configurado" };
+
+  try {
+    await database.ref(`rrhh/empleados/${id}`).remove();
+    return { ok: true };
+  } catch (e) {
+    console.warn("Error eliminando empleado en Firebase:", e.message);
+    return { ok: false, error: "No fue posible eliminar el empleado" };
+  }
+}

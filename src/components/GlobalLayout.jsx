@@ -13,6 +13,7 @@ import cajaIcon from "../../public/icons8-cashier-55.png"
 import { useCart } from "../context/CartContext.jsx"
 import { useLanguage } from "../context/LanguageContext.jsx"
 import { useNotifications } from "../hooks/useNotifications.js"
+import BehaviorTracker from "../utils/BehaviorTracker.js"
 
 export default function GlobalLayout() {
   const navigate = useNavigate()
@@ -34,6 +35,9 @@ export default function GlobalLayout() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    if (!isAdmin && !location.pathname.startsWith("/tienda/")) {
+      BehaviorTracker.registrarVistaPagina(location.pathname === "/" ? "Inicio" : location.pathname)
+    }
   }, [location.pathname])
 
   return (
@@ -108,30 +112,6 @@ export default function GlobalLayout() {
 
           {isAdmin && (
             <button
-              className={`nav-item ${location.pathname === "/admin/estadisticas" ? "active" : ""}`}
-              aria-label="Estadísticas"
-              onClick={() => navigate("/admin/estadisticas")}
-              style={{ fontSize: 18 }}
-            >
-              <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: 20, height: 20 }}>📈</span>
-              <span>Estadísticas</span>
-            </button>
-          )}
-
-          {isAdmin && (
-            <button
-              className={`nav-item ${location.pathname === "/admin/inventario" ? "active" : ""}`}
-              aria-label="Inventario"
-              onClick={() => navigate("/admin/inventario")}
-              style={{ fontSize: 18 }}
-            >
-              <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: 20, height: 20 }}>📦</span>
-              <span>Inventario</span>
-            </button>
-          )}
-
-          {isAdmin && (
-            <button
               className={`nav-item ${location.pathname === "/admin/rrhh" ? "active" : ""}`}
               aria-label="RRHH"
               onClick={() => navigate("/admin/rrhh")}
@@ -139,18 +119,6 @@ export default function GlobalLayout() {
             >
               <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: 20, height: 20 }}>👥</span>
               <span>RRHH</span>
-            </button>
-          )}
-
-          {isAdmin && (
-            <button
-              className={`nav-item ${location.pathname === "/admin/comportamiento" ? "active" : ""}`}
-              aria-label="Comportamiento"
-              onClick={() => navigate("/admin/comportamiento")}
-              style={{ fontSize: 18 }}
-            >
-              <span style={{ display: "flex", justifyContent: "center", alignItems: "center", width: 20, height: 20 }}>📊</span>
-              <span>Comportamiento</span>
             </button>
           )}
 
@@ -165,20 +133,22 @@ export default function GlobalLayout() {
             <span>{t("nav.instagram")}</span>
           </button>
 
-          <button
-            className="nav-item cart-item"
-            aria-label={t("nav.cart")}
-            onClick={() => navigate("/carrito")}
-            style={{ position: "relative" }}
-          >
-            <img src={cartIcon} alt="Carrito" width={20} height={20} />
-            {cartCount > 0 && (
-              <span style={{ position: "absolute", top: -4, right: -6, background: "var(--thread)", borderRadius: "50%", width: 16, height: 16, fontSize: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                {cartCount}
-              </span>
-            )}
-            <span>{t("nav.cart")}</span>
-          </button>
+          {!isAdmin && (
+            <button
+              className="nav-item cart-item"
+              aria-label={t("nav.cart")}
+              onClick={() => navigate("/carrito")}
+              style={{ position: "relative" }}
+            >
+              <img src={cartIcon} alt="Carrito" width={20} height={20} />
+              {cartCount > 0 && (
+                <span style={{ position: "absolute", top: -4, right: -6, background: "var(--thread)", borderRadius: "50%", width: 16, height: 16, fontSize: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  {cartCount}
+                </span>
+              )}
+              <span>{t("nav.cart")}</span>
+            </button>
+          )}
         </nav>
       )}
     </div>

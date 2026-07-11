@@ -12,10 +12,7 @@ import Contacto from "./pages/Contacto.jsx"
 import TerminosCondiciones from "./pages/TerminosCondiciones.jsx"
 import AdminLogin from "./pages/AdminLogin.jsx"
 import AdminDashboard from "./pages/AdminDashboard.jsx"
-import AdminStatistics from "./pages/AdminStatistics.jsx"
-import AdminInventory from "./pages/AdminInventory.jsx"
 import AdminHR from "./pages/AdminHR.jsx"
-import AdminBehavior from "./pages/AdminBehavior.jsx"
 import AdminOrders from "./pages/AdminOrders.jsx"
 import AdminChatList from "./pages/AdminChatList.jsx"
 import Chat from "./pages/Chat.jsx"
@@ -39,10 +36,7 @@ export default function App() {
         <Route path="/terminos-y-condiciones" element={<TerminosCondiciones />} />
         <Route path="/chat" element={<Chat />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/estadisticas" element={<AdminStatistics />} />
-        <Route path="/admin/inventario" element={<AdminInventory />} />
         <Route path="/admin/rrhh" element={<AdminHR />} />
-        <Route path="/admin/comportamiento" element={<AdminBehavior />} />
         <Route path="/admin/pedidos" element={<AdminOrders />} />
         <Route path="/admin/caja" element={<Caja />} />
         <Route path="/admin/mensajes" element={<AdminChatList />} />

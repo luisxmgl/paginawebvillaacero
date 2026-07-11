@@ -69,7 +69,6 @@ export default {
     total: "Total",
     checkoutWhatsapp: "Finalizar pedido por WhatsApp",
     checkoutWebpay: "Pagar con Webpay",
-    checkoutAtCaja: "Cobrar en caja",
     orderMessageHeader: "¡Hola! Me gustaría realizar el siguiente pedido:",
     orderCodeLabel: "CÓDIGO DE RETIRO",
     quantityLabel: "Cantidad",

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 import { ref, set } from "firebase/database"
 import { db } from "../firebase.js"
@@ -7,6 +7,7 @@ import { useLanguage } from "../context/LanguageContext.jsx"
 import { formatPrice, openWhatsApp, generateOrderCode, saveLocalOrder } from "../utils.js"
 import CheckoutAssistant from "../components/CheckoutAssistant.jsx"
 import ConfirmationModal from "../components/ConfirmationModal.jsx"
+import BehaviorTracker from "../utils/BehaviorTracker.js"
 
 export default function Cart() {
   const navigate = useNavigate()
@@ -17,35 +18,52 @@ export default function Cart() {
   const [pendingMethod, setPendingMethod] = useState(null) // "whatsapp" | "webpay"
   const [confirmedCode, setConfirmedCode] = useState(null)
   const [webpayError, setWebpayError] = useState("")
+  const carritoActual = useRef({ items: [], total: 0, confirmed: false })
+
+  useEffect(() => {
+    if (isAdmin) {
+      clear()
+      navigate("/admin/dashboard", { replace: true })
+    }
+  }, [isAdmin, clear, navigate])
+
+  useEffect(() => {
+    carritoActual.current = { items, total, confirmed: confirmedCode !== null }
+  }, [items, total, confirmedCode])
 
   // Rastrear carros abandonados
   useEffect(() => {
     return () => {
       // Cuando el usuario sale del carrito sin completar compra
-      if (items.length > 0 && confirmedCode === null) {
-        guardarCarroAbandonado()
+      const carrito = carritoActual.current
+      if (!isAdmin && carrito.items.length > 0 && !carrito.confirmed) {
+        guardarCarroAbandonado(carrito)
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  async function guardarCarroAbandonado() {
-    if (!db || items.length === 0) return
+  if (isAdmin) return null
+
+  async function guardarCarroAbandonado(carrito) {
+    if (!db || carrito.items.length === 0) return
     
     try {
       const carritoAbandonado = {
-        items: items.map((i) => ({
+        items: carrito.items.map((i) => ({
           nombre: i.producto.nombre,
           precio: i.producto.precio,
           cantidad: i.cantidad,
+          colegio: i.producto.colegio,
         })),
-        total,
+        total: carrito.total,
         abandonedAt: Date.now(),
         email: localStorage.getItem("va_email") || "anonymous",
       }
       
       const abandonedCartsRef = ref(db, `abandoned_carts/${Date.now()}_${Math.random().toString(36).substr(2, 9)}`)
       await set(abandonedCartsRef, carritoAbandonado)
+      BehaviorTracker.registrarCarritoAbandonado({ total: carrito.total, colegios: [...new Set(carrito.items.map((i) => i.producto.colegio).filter(Boolean))] })
     } catch (e) {
       console.error("Error al guardar carrito abandonado", e)
     }
@@ -85,6 +103,7 @@ export default function Cart() {
     saveLocalOrder(orderCode)
     try {
       await set(ref(db, `pedidos/${orderCode}`), pedido)
+      pedido.items.forEach((item) => BehaviorTracker.registrarCompra(item.nombre, item.precio, { colegio: item.colegio, cantidad: item.cantidad }))
     } catch (e) {
       console.error("Error al guardar en Firebase", e)
     }
@@ -108,6 +127,7 @@ export default function Cart() {
         input.value = token
         form.appendChild(input)
         document.body.appendChild(form)
+        carritoActual.current.confirmed = true
         form.submit()
         return // el navegador sale del sitio; no limpiar el carrito todavía
       } catch (e) {
@@ -129,6 +149,7 @@ export default function Cart() {
     msg += `${t("cart.finalTotalLabel")}: ${formatPrice(totalFinal)}\n\n*${t("cart.changeNote")}*`
     openWhatsApp(msg)
 
+    carritoActual.current.confirmed = true
     clear()
     setConfirmedCode(orderCode)
   }
@@ -204,22 +225,14 @@ export default function Cart() {
               </div>
             </div>
 
-            {isAdmin ? (
-              <button className="btn btn-primary" style={{ marginTop: 16 }} onClick={() => navigate("/admin/caja")}>
-                {t("cart.checkoutAtCaja")}
-              </button>
-            ) : (
-              <>
-                <button className="btn btn-primary" style={{ marginTop: 16 }} onClick={() => iniciarCheckout("whatsapp")}>
-                  {t("cart.checkoutWhatsapp")}
-                </button>
-                <button className="btn btn-secondary" style={{ marginTop: 10 }} onClick={() => iniciarCheckout("webpay")}>
-                  {t("cart.checkoutWebpay")}
-                </button>
-                {webpayError && (
-                  <p style={{ fontSize: 13, color: "var(--thread)", marginTop: 8, textAlign: "center" }}>{webpayError}</p>
-                )}
-              </>
+            <button className="btn btn-primary" style={{ marginTop: 16 }} onClick={() => iniciarCheckout("whatsapp")}>
+              {t("cart.checkoutWhatsapp")}
+            </button>
+            <button className="btn btn-secondary" style={{ marginTop: 10 }} onClick={() => iniciarCheckout("webpay")}>
+              {t("cart.checkoutWebpay")}
+            </button>
+            {webpayError && (
+              <p style={{ fontSize: 13, color: "var(--thread)", marginTop: 8, textAlign: "center" }}>{webpayError}</p>
             )}
           </>
         )}

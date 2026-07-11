@@ -4,6 +4,7 @@ import { buildProducto, formatPrice, openWhatsApp } from "../utils.js"
 import { useCart } from "../context/CartContext.jsx"
 import { useLanguage } from "../context/LanguageContext.jsx"
 import Icon from "../components/Icons.jsx"
+import BehaviorTracker from "../utils/BehaviorTracker.js"
 
 export default function Store() {
   const { colegioId } = useParams()
@@ -21,6 +22,7 @@ export default function Store() {
       .then((data) => {
         const found = data.find((c) => c.id === colegioId)
         setColegio(found || null)
+        if (found) BehaviorTracker.registrarVistaPagina("Tienda", { colegio: found.nombre, colegioId })
       })
   }, [colegioId])
 

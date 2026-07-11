@@ -25,7 +25,7 @@ export default function ProductDetail() {
           const prod = buildProducto(found, colegio.nombre)
           setProducto(prod)
           // Rastrear vista de producto
-          BehaviorTracker.registrarVistaProducto(prod.nombre, prod.precio)
+          BehaviorTracker.registrarVistaProducto(prod.nombre, prod.precio, { colegio: colegio.nombre, colegioId })
         }
         setRelacionados(
           colegio.productos
@@ -46,7 +46,7 @@ export default function ProductDetail() {
 
   function handleAgregar() {
     // Rastrear agregación al carrito
-    BehaviorTracker.registrarAgregarCarrito(producto.nombre, 1)
+    BehaviorTracker.registrarAgregarCarrito(producto.nombre, 1, { colegio: producto.colegio, colegioId })
     addItem(producto)
     navigate(-1)
   }

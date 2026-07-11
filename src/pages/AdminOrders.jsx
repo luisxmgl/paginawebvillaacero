@@ -48,6 +48,9 @@ export default function AdminOrders() {
           <button className="btn btn-ghost" onClick={() => navigate("/admin/dashboard")}>
             📊 Dashboard
           </button>
+          <button className="btn btn-ghost" onClick={() => navigate("/admin/rrhh")}>
+            👥 RRHH
+          </button>
           <button className="btn btn-ghost" onClick={() => navigate("/admin/caja")}>
             {t("adminOrders.openCaja")}
           </button>

@@ -69,7 +69,6 @@ export default {
     total: "Total",
     checkoutWhatsapp: "Finaliser la commande via WhatsApp",
     checkoutWebpay: "Payer avec Webpay",
-    checkoutAtCaja: "Encaisser à la caisse",
     orderMessageHeader: "Bonjour ! Je voudrais passer la commande suivante :",
     orderCodeLabel: "CODE DE RETRAIT",
     quantityLabel: "Quantité",

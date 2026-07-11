@@ -69,7 +69,6 @@ export default {
     total: "Total",
     checkoutWhatsapp: "Finish order via WhatsApp",
     checkoutWebpay: "Pay with Webpay",
-    checkoutAtCaja: "Charge at register",
     orderMessageHeader: "Hi! I'd like to place the following order:",
     orderCodeLabel: "PICKUP CODE",
     quantityLabel: "Quantity",
