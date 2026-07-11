@@ -58,7 +58,7 @@ async function handleReturn(req, res) {
     res.redirect(`${frontendBase}/pago-resultado?orderCode=${result.buy_order}&estado=${aprobado ? "ok" : "rechazado"}`);
   } catch (e) {
     console.error("Error confirmando transacción Webpay:", e.message);
-    res.redirect(`${frontendBase}/pago-resultado?estado=error`);
+    res.redirect(`${frontendBase}/pago-resultado?orderCode=${tbkOrderCode || ""}&estado=error`);
   }
 }
 
